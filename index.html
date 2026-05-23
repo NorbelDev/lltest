@@ -1682,6 +1682,513 @@
         .snake-dpad .up{grid-column:2;grid-row:1}.snake-dpad .left{grid-column:1;grid-row:2}.snake-dpad .mid{grid-column:2;grid-row:2;opacity:.35}.snake-dpad .right{grid-column:3;grid-row:2}.snake-dpad .down{grid-column:2;grid-row:3}
         @media (max-width:760px){ .arcade-coin{width:min(120px,36vw);height:min(120px,36vw);border-width:6px}.arcade-die{width:min(118px,34vw);height:min(118px,34vw);padding:14px}.arcade-card{width:min(92px,26vw);height:min(130px,36vw)}.snake-dpad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,38px)} }
 
+
+
+        /* Lucky Lease inventory item info modal */
+        .item-info-card {
+            width: min(520px, 94vw);
+            max-height: 88vh;
+            overflow-y: auto;
+            background: radial-gradient(circle at top, #22222c, #101014 62%);
+            border: 3px solid var(--gold);
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255,215,0,.18), inset 0 0 25px rgba(0,0,0,.7);
+        }
+        .item-info-icon { font-size: 5rem; filter: drop-shadow(0 0 18px rgba(255,215,0,.35)); }
+        .item-info-card h2 {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin: 12px 0 8px;
+            line-height: 1.4;
+        }
+        .item-info-rarity { font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+        .item-info-desc { color: #d1d5db; line-height: 1.4; margin-bottom: 16px; }
+        .item-info-section { text-align: left; background: rgba(0,0,0,.35); border: 1px solid #333; border-radius: 10px; padding: 12px; margin-top: 10px; }
+        .item-info-text { color: #e5e7eb; line-height: 1.45; }
+        .item-info-code { white-space: pre-wrap; word-break: break-word; color: #86efac; font-size: .78rem; line-height: 1.35; margin: 8px 0 0; font-family: 'Courier Prime', monospace; }
+        @media (max-width: 650px) { .item-info-icon { font-size: 4rem; } .item-info-card h2 { font-size: .95rem; } }
+
+
+
+        /* Horse Racing game */
+        .map-room.horse-room { border-color: #a16207; }
+        .horse-track {
+            width: min(620px, 100%);
+            display: grid;
+            gap: 8px;
+            padding: 10px;
+            border: 3px solid #333;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #1b1308, #080604);
+            box-shadow: inset 0 0 24px rgba(0,0,0,.9);
+        }
+        .horse-lane {
+            position: relative;
+            height: 40px;
+            border-radius: 999px;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px),
+                linear-gradient(180deg, #234d20, #12300f);
+            background-size: 28px 100%, auto;
+            border: 2px solid #2f2f39;
+        }
+        .horse-lane::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 28px; bottom: 0;
+            width: 4px;
+            background: repeating-linear-gradient(180deg, #fff 0 6px, #111 6px 12px);
+            opacity: .9;
+        }
+        .horse-runner {
+            position: absolute;
+            left: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: left .18s linear;
+            font-size: 1.35rem;
+            filter: drop-shadow(0 2px 0 #000);
+        }
+        .horse-num {
+            font-family: 'Press Start 2P', cursive;
+            font-size: .65rem;
+            color: #facc15;
+            background: #0b0b0d;
+            border: 1px solid #555;
+            border-radius: 6px;
+            padding: 4px 5px;
+        }
+        .horse-runner.racing .horse-sprite { animation: horse-bob .18s infinite alternate; }
+        @keyframes horse-bob { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-4px) rotate(2deg); } }
+        .horse-finish-banner { color:#facc15; font-family:'Press Start 2P'; font-size:.72rem; text-align:center; margin-bottom:6px; }
+        @media (max-width:760px){ .horse-track{gap:6px;padding:7px}.horse-lane{height:34px}.horse-runner{font-size:1.08rem}.horse-num{font-size:.55rem;padding:3px 4px} }
+
+
+
+        /* Improved Horse Race: single full-screen lane, correct direction */
+        .horse-track {
+            width: min(760px, 100%) !important;
+            min-height: 210px;
+            position: relative;
+            display: block !important;
+            padding: 14px !important;
+            border: 4px solid #333 !important;
+            border-radius: 16px !important;
+            background:
+                linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px),
+                linear-gradient(180deg, #17410f 0%, #11300d 55%, #0a1b07 100%) !important;
+            background-size: 34px 100%, auto !important;
+            overflow: hidden;
+        }
+        .horse-track::before {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; top: 50%;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0 14px, transparent 14px 28px);
+            opacity: .45;
+        }
+        .horse-track::after {
+            content: 'FINISH';
+            position: absolute;
+            right: 18px; top: 8px; bottom: 8px;
+            width: 34px;
+            writing-mode: vertical-rl;
+            display:flex; align-items:center; justify-content:center;
+            font-family:'Press Start 2P'; font-size:.62rem; color:#fff;
+            background: repeating-linear-gradient(180deg, #fff 0 8px, #111 8px 16px);
+            color: #facc15;
+            text-shadow: 1px 1px #000;
+            border-radius: 4px;
+        }
+        .horse-lane {
+            position: absolute !important;
+            left: 10px; right: 54px;
+            height: 42px !important;
+            background: transparent !important;
+            border: 0 !important;
+            overflow: visible !important;
+        }
+        .horse-lane::after { display: none !important; }
+        .horse-lane:nth-child(1) { top: 22px; }
+        .horse-lane:nth-child(2) { top: 68px; }
+        .horse-lane:nth-child(3) { top: 114px; }
+        .horse-lane:nth-child(4) { top: 160px; }
+        .horse-runner {
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%) scaleX(-1) !important;
+            font-size: 1.65rem !important;
+            gap: 7px;
+        }
+        .horse-runner .horse-num,
+        .horse-runner .horse-bet-tag {
+            transform: scaleX(-1);
+        }
+        .horse-runner.racing .horse-sprite { animation: horse-bob .16s infinite alternate; }
+        .horse-finish-banner { display: none !important; }
+        .casino-table-screen.horseracing-theme .casino-table-machine {
+            min-height: 330px !important;
+        }
+        .casino-table-screen.horseracing-theme .casino-table-window {
+            min-height: 285px !important;
+        }
+        @media (max-width:760px) {
+            .casino-table-screen.horseracing-theme .casino-table-machine { min-height: 245px !important; }
+            .casino-table-screen.horseracing-theme .casino-table-window { min-height: 210px !important; }
+            .horse-track { min-height: 190px; padding: 10px !important; }
+            .horse-lane { right: 44px; height: 36px !important; }
+            .horse-lane:nth-child(1) { top: 18px; }
+            .horse-lane:nth-child(2) { top: 58px; }
+            .horse-lane:nth-child(3) { top: 98px; }
+            .horse-lane:nth-child(4) { top: 138px; }
+            .horse-runner { font-size: 1.25rem !important; }
+            .horse-track::after { right: 10px; width: 28px; font-size: .5rem; }
+        }
+
+
+
+        /* Horse Race full-width track fix */
+        .casino-custom-game > div {
+            width: 100%;
+        }
+        .casino-table-screen.horseracing-theme .casino-table-machine {
+            width: 100% !important;
+            min-height: 420px !important;
+        }
+        .casino-table-screen.horseracing-theme .casino-table-window {
+            min-height: 370px !important;
+            align-items: stretch !important;
+            justify-content: stretch !important;
+            padding: 14px;
+        }
+        .casino-table-screen.horseracing-theme .casino-custom-game {
+            width: 100% !important;
+            height: 100% !important;
+            align-items: stretch !important;
+            justify-content: stretch !important;
+        }
+        .casino-table-screen.horseracing-theme .casino-custom-game > div {
+            width: 100% !important;
+            height: 100% !important;
+            display: flex;
+            flex-direction: column;
+        }
+        .horse-track {
+            flex: 1;
+            width: 100% !important;
+            min-height: 300px !important;
+            max-width: none !important;
+        }
+        .horse-lane {
+            left: 18px !important;
+            right: 64px !important;
+        }
+        .horse-lane:nth-child(1) { top: 36px !important; }
+        .horse-lane:nth-child(2) { top: 100px !important; }
+        .horse-lane:nth-child(3) { top: 164px !important; }
+        .horse-lane:nth-child(4) { top: 228px !important; }
+        .horse-runner {
+            font-size: 1.85rem !important;
+        }
+
+        @media (max-width: 760px) {
+            .casino-table-screen.horseracing-theme .casino-table-machine {
+                min-height: 320px !important;
+                margin-top: 6px !important;
+            }
+            .casino-table-screen.horseracing-theme .casino-table-window {
+                min-height: 285px !important;
+                padding: 8px !important;
+            }
+            .horse-track {
+                width: 100% !important;
+                min-height: 250px !important;
+            }
+            .horse-lane {
+                left: 10px !important;
+                right: 44px !important;
+                height: 34px !important;
+            }
+            .horse-lane:nth-child(1) { top: 24px !important; }
+            .horse-lane:nth-child(2) { top: 78px !important; }
+            .horse-lane:nth-child(3) { top: 132px !important; }
+            .horse-lane:nth-child(4) { top: 186px !important; }
+            .horse-runner {
+                font-size: 1.35rem !important;
+            }
+            .horse-track::after {
+                right: 8px !important;
+                top: 10px !important;
+                bottom: 10px !important;
+            }
+        }
+
+
+
+        /* Casino map floors */
+        .casino-floor-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .casino-floor-controls button {
+            border: 2px solid #444;
+            border-radius: 10px;
+            background: #0d0d10;
+            color: #fff;
+            padding: 10px 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .casino-floor-controls button.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            box-shadow: 0 0 14px rgba(255,215,0,.18);
+        }
+        .map-room.floor-hidden { display: none !important; }
+
+
+
+        /* Stack Blocks + cleaner second-floor map */
+        .map-room.stack-room { border-color: #f97316; }
+        .stack-wrap { width:min(330px, 86vw); display:grid; gap:8px; justify-items:center; }
+        .stack-board { position:relative; width:100%; height:260px; background:linear-gradient(180deg,#111116,#050507); border:3px solid #333; border-radius:12px; overflow:hidden; box-shadow:inset 0 0 22px #000; }
+        .stack-block { position:absolute; height:18px; border-radius:5px; background:linear-gradient(180deg,#facc15,#f97316); border:2px solid #fed7aa; box-shadow:0 0 12px rgba(250,204,21,.28); }
+        .stack-block.moving { animation: stack-pulse .25s infinite alternate; }
+        @keyframes stack-pulse { from{filter:brightness(1)} to{filter:brightness(1.35)} }
+        .stack-readout { color:#facc15; font-family:'Press Start 2P'; font-size:.7rem; text-align:center; line-height:1.5; }
+        @media (max-width:760px){ .stack-board{height:220px}.stack-wrap{width:min(290px,82vw)} }
+
+
+
+        /* Polish game screens and Stack Blocks camera */
+        .casino-table-window {
+            overflow: hidden !important;
+        }
+        .arcade-coin {
+            width: min(130px, 36vw) !important;
+            height: min(130px, 36vw) !important;
+            border-radius: 50% !important;
+        }
+        .arcade-die {
+            width: min(125px, 34vw) !important;
+            height: min(125px, 34vw) !important;
+            border-radius: 20px !important;
+        }
+        .snake-board {
+            width: min(260px, 72vw) !important;
+            max-width: 100% !important;
+        }
+        .snake-cell { border-radius: 5px !important; }
+        .snake-dpad { margin-top: 12px !important; }
+        .mines-board {
+            width: min(255px, 72vw) !important;
+            max-width: 100% !important;
+        }
+        .mine-cell { min-width: 0 !important; border-radius: 6px !important; }
+        .stack-board {
+            height: 250px !important;
+            overflow: hidden !important;
+        }
+        .stack-camera {
+            position: absolute;
+            inset: 0;
+            transition: transform .25s ease-out;
+        }
+        .stack-board::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .stack-board::after {
+            content: 'TARGET';
+            position: absolute;
+            left: 50%; bottom: 8px;
+            transform: translateX(-50%);
+            font-family:'Press Start 2P'; font-size:.55rem; color:rgba(250,204,21,.55);
+            z-index: 3;
+        }
+        @media (max-width:760px){
+            .casino-table-screen.snake-theme .casino-table-machine,
+            .casino-table-screen.minesweeper-theme .casino-table-machine,
+            .casino-table-screen.stackblocks-theme .casino-table-machine { min-height: 300px !important; }
+            .casino-table-screen.snake-theme .casino-table-window,
+            .casino-table-screen.minesweeper-theme .casino-table-window,
+            .casino-table-screen.stackblocks-theme .casino-table-window { min-height: 265px !important; }
+            .snake-board { width:min(220px,68vw) !important; }
+            .mines-board { width:min(220px,68vw) !important; }
+            .stack-board { height: 220px !important; }
+        }
+
+
+
+        /* Center arcade boards and Stack Blocks choice menu */
+        .casino-custom-game > div {
+            margin-left: auto !important;
+            margin-right: auto !important;
+            justify-items: center;
+            align-items: center;
+            text-align: center;
+        }
+        .snake-board, .mines-board, .stack-wrap, .fruitking-wrap {
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+        .snake-board, .mines-board {
+            align-self: center !important;
+        }
+        .casino-table-screen.snake-theme .casino-custom-game,
+        .casino-table-screen.minesweeper-theme .casino-custom-game,
+        .casino-table-screen.stackblocks-theme .casino-custom-game {
+            display: grid !important;
+            place-items: center !important;
+        }
+        .stack-choice-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            background: rgba(0,0,0,.82);
+            backdrop-filter: blur(4px);
+            border-radius: 10px;
+            padding: 16px;
+        }
+        .stack-choice-title {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--gold);
+            font-size: clamp(.95rem, 3vw, 1.4rem);
+            text-align: center;
+            text-shadow: 2px 2px #000;
+        }
+        .stack-choice-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .stack-choice-buttons button {
+            min-width: 150px;
+            min-height: 70px;
+            border: 3px solid #555;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #222, #08080a);
+            color: #fff;
+            font-family: 'Press Start 2P', cursive;
+            font-size: .78rem;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #000, 0 0 18px rgba(0,0,0,.5);
+        }
+        .stack-choice-buttons button:first-child { color: #4ade80; border-color: #16a34a; }
+        .stack-choice-buttons button:last-child { color: #facc15; border-color: #ca8a04; }
+        @media (max-width:760px){ .stack-choice-buttons{display:grid;grid-template-columns:1fr;width:100%}.stack-choice-buttons button{width:100%;min-height:58px}.snake-board,.mines-board{transform:none} }
+
+
+
+        /* Crash game */
+        .map-room.crash-room { border-color: #06b6d4; }
+        .crash-wrap { width:min(520px, 92vw); display:grid; gap:10px; justify-items:center; }
+        .crash-board { position:relative; width:100%; height:260px; border:3px solid #333; border-radius:14px; overflow:hidden; background:linear-gradient(180deg,#071015,#020305); box-shadow:inset 0 0 25px #000; }
+        .crash-board::before { content:''; position:absolute; inset:0; background:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size:32px 32px; }
+        .crash-line { position:absolute; left:22px; bottom:24px; height:4px; background:linear-gradient(90deg,#22c55e,#facc15,#ef4444); transform-origin:left center; border-radius:999px; box-shadow:0 0 14px #22c55e; }
+        .crash-rocket { position:absolute; font-size:2rem; transform:translate(-50%, 50%); filter:drop-shadow(0 0 10px #facc15); }
+        .crash-mult { position:absolute; top:18px; left:0; right:0; text-align:center; font-family:'Press Start 2P'; color:#facc15; font-size:1.35rem; text-shadow:2px 2px #000; }
+        .crash-status { color:#aaa; font-size:.8rem; text-align:center; }
+        .crash-board.crashed .crash-line { background:#ef4444; box-shadow:0 0 18px #ef4444; }
+        .crash-board.crashed .crash-rocket { animation: crash-shake .08s infinite; }
+        @keyframes crash-shake { from{transform:translate(-50%,50%) rotate(-8deg)} to{transform:translate(-50%,50%) rotate(8deg)} }
+        @media(max-width:760px){ .crash-board{height:220px}.crash-mult{font-size:1rem}.crash-rocket{font-size:1.55rem} }
+
+
+
+        /* Crash stock-chart graph upgrade */
+        .crash-svg {
+            position:absolute;
+            inset:0;
+            width:100%;
+            height:100%;
+            z-index:2;
+            overflow:visible;
+        }
+        .crash-graph-line {
+            fill:none;
+            stroke:#22c55e;
+            stroke-width:4;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+            filter: drop-shadow(0 0 8px rgba(34,197,94,.65));
+        }
+        .crash-graph-fill { fill: rgba(34,197,94,.10); }
+        .crash-board.crashed .crash-graph-line { stroke:#ef4444; filter:drop-shadow(0 0 10px rgba(239,68,68,.75)); }
+        .crash-board.crashed .crash-graph-fill { fill: rgba(239,68,68,.10); }
+        .crash-dot { fill:#facc15; stroke:#fff; stroke-width:2; filter:drop-shadow(0 0 8px #facc15); }
+        .crash-board.crashed .crash-dot { fill:#ef4444; }
+        .crash-line, .crash-rocket { display:none !important; }
+
+
+
+        /* Crash camera follows latest graph point */
+        .crash-svg { transition: viewBox .18s linear; }
+
+
+
+        /* Floor 3 Color Dice game */
+        .map-room.color-room { border-color: #ec4899; }
+        .color-wrap { width:min(560px, 92vw); display:grid; gap:12px; justify-items:center; }
+        .color-dice-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+        .color-die { width:76px; height:76px; border-radius:16px; border:5px solid rgba(255,255,255,.8); box-shadow:inset -10px -10px 18px rgba(0,0,0,.25), 0 8px 0 rgba(0,0,0,.35); display:grid; place-items:center; font-family:'Press Start 2P'; color:rgba(0,0,0,.65); font-size:.8rem; }
+        .color-die.roll { animation: dice-roll .5s ease-in-out infinite; }
+        .color-bet-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; width:min(420px,100%); }
+        .color-chip-btn { border:2px solid #555; border-radius:10px; padding:10px 6px; background:#111; color:#fff; font-weight:bold; cursor:pointer; }
+        .boost-wheel { width:180px; height:180px; border-radius:50%; border:10px solid #333; background:conic-gradient(#facc15 0 45deg,#ef4444 45deg 90deg,#22c55e 90deg 135deg,#3b82f6 135deg 180deg,#ec4899 180deg 225deg,#f97316 225deg 270deg,#a855f7 270deg 315deg,#fff 315deg 360deg); display:grid; place-items:center; font-family:'Press Start 2P'; color:#111; box-shadow:inset 0 0 25px rgba(0,0,0,.45),0 0 20px rgba(255,255,255,.15); }
+        .boost-wheel.spin { animation: roulette-spin .55s linear infinite; }
+        @media(max-width:760px){ .color-die{width:58px;height:58px;font-size:.58rem;border-radius:12px}.color-bet-grid{grid-template-columns:repeat(2,1fr)}.boost-wheel{width:140px;height:140px} }
+
+
+
+        /* Epic+ acquisition celebration and perk info support */
+        #itemAcquireOverlay {
+            background: rgba(0,0,0,.82);
+            pointer-events: none;
+        }
+        .acquire-burst {
+            text-align: center;
+            animation: acquire-pop 1.6s ease-out forwards;
+        }
+        .acquire-symbol {
+            font-size: clamp(5rem, 20vw, 10rem);
+            filter: drop-shadow(0 0 25px currentColor);
+            animation: acquire-spin 1.2s ease-in-out infinite alternate;
+        }
+        .acquire-title {
+            font-family:'Press Start 2P', cursive;
+            color: var(--gold);
+            font-size: clamp(1rem, 4vw, 2rem);
+            text-shadow: 0 0 18px var(--gold), 3px 3px #000;
+            margin-top: 14px;
+        }
+        .acquire-name { color:#fff; font-size:1.2rem; margin-top:10px; font-weight:bold; }
+        @keyframes acquire-pop { 0%{transform:scale(.2);opacity:0} 18%{transform:scale(1.15);opacity:1} 80%{transform:scale(1);opacity:1} 100%{transform:scale(1.25);opacity:0} }
+        @keyframes acquire-spin { from{transform:rotate(-8deg) scale(1)} to{transform:rotate(8deg) scale(1.08)} }
+
+
+
     </style>
 </head>
 <body>
@@ -1692,6 +2199,38 @@
     <button id="settingsButton" onclick="toggleSettings()" class="fixed top-4 right-4 z-[3000] bg-gray-800/80 p-3 rounded-full border border-gray-600 hover:border-yellow-500 text-white transition-all shadow-lg cursor-pointer">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
     </button>
+
+
+
+
+
+    <!-- Epic+ Acquisition Overlay -->
+    <div id="itemAcquireOverlay" class="overlay justify-center items-center">
+        <div class="acquire-burst">
+            <div id="acquireSymbol" class="acquire-symbol">💎</div>
+            <div id="acquireTitle" class="acquire-title">EPIC FIND!</div>
+            <div id="acquireName" class="acquire-name">Item</div>
+        </div>
+    </div>
+
+    <!-- Item Info Overlay -->
+    <div id="itemInfoOverlay" class="overlay justify-center" onclick="closeItemInfo(event)">
+        <div class="item-info-card" onclick="event.stopPropagation()">
+            <div id="itemInfoIcon" class="item-info-icon">🍒</div>
+            <h2 id="itemInfoName">Item</h2>
+            <div id="itemInfoRarity" class="item-info-rarity">Common</div>
+            <p id="itemInfoDesc" class="item-info-desc">Description</p>
+            <div class="item-info-section">
+                <div class="stat-label">Effect</div>
+                <div id="itemInfoEffect" class="item-info-text">Base payout value.</div>
+            </div>
+            <div class="item-info-section">
+                <div class="stat-label">Code</div>
+                <pre id="itemInfoCode" class="item-info-code"></pre>
+            </div>
+            <button onclick="closeItemInfo()" class="casino-close-btn w-full mt-4">CLOSE</button>
+        </div>
+    </div>
 
     <!-- Settings Overlay -->
     <div id="settingsOverlay" class="overlay justify-center">
@@ -1764,6 +2303,12 @@
                     <p class="text-sm text-gray-400 mt-4">Click a room on the floor plan. Your marker moves to that table, then the game controls appear on the right.</p>
                 </div>
 
+                <div class="casino-floor-controls">
+                    <button id="floor1Btn" onclick="setCasinoFloor(1)">FLOOR 1</button>
+                    <button id="floor2Btn" onclick="setCasinoFloor(2)">FLOOR 2</button>
+                    <button id="floor3Btn" onclick="setCasinoFloor(3)">FLOOR 3</button>
+                </div>
+
                 <div class="casino-map-legend">
                     <div><span class="legend-dot" style="color:#facc15"></span>Main slot exit</div>
                     <div><span class="legend-dot" style="color:#22c55e"></span>Coin game</div>
@@ -1791,50 +2336,70 @@
                         <path d="M50 82 L50 52 L22 52 L22 24 M50 52 L78 52 L78 24 M50 52 L26 76 M50 52 L74 76" fill="none" stroke="rgba(255,215,0,.25)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M50 82 L50 52 L22 52 L22 24 M50 52 L78 52 L78 24 M50 52 L26 76 M50 52 L74 76" fill="none" stroke="rgba(0,242,255,.8)" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="round" stroke-linejoin="round" filter="url(#casinoGlow)"/>
                     </svg>
-                    <div class="casino-floor-label">CASINO MAP</div>
+                    <div id="casinoFloorLabel" class="casino-floor-label">FLOOR 1</div>
                     <div id="casinoPlayer" class="casino-player" title="You are here">🕴️</div>
 
-                    <button class="map-room lobby-room" data-casino-room="slots" onclick="selectCasinoGame('slots')" style="left: 50%; top: 84%;">
+                    <button class="map-room lobby-room" data-casino-room="slots" data-floor="1" onclick="selectCasinoGame('slots')" style="left: 50%; top: 84%;">
                         <span class="room-icon">🎰</span>
                         <span class="room-name">LUCKY LEASE</span>
                         <small>Exit to main slot.</small>
                     </button>
-                    <button class="map-room coin-room" data-casino-room="coin" onclick="selectCasinoGame('coin')" style="left: 22%; top: 24%;">
+                    <button class="map-room coin-room" data-casino-room="coin" data-floor="1" onclick="selectCasinoGame('coin')" style="left: 22%; top: 24%;">
                         <span class="room-icon">🪙</span>
                         <span class="room-name">COIN VAULT</span>
                         <small>Heads or tails.</small>
                     </button>
-                    <button class="map-room dice-room" data-casino-room="dice" onclick="selectCasinoGame('dice')" style="left: 78%; top: 24%;">
+                    <button class="map-room dice-room" data-casino-room="dice" data-floor="1" onclick="selectCasinoGame('dice')" style="left: 78%; top: 24%;">
                         <span class="room-icon">🎲</span>
                         <span class="room-name">DICE ALLEY</span>
                         <small>Low or high roll.</small>
                     </button>
-                    <button class="map-room card-room" data-casino-room="cards" onclick="selectCasinoGame('cards')" style="left: 26%; top: 76%;">
+                    <button class="map-room card-room" data-casino-room="cards" data-floor="1" onclick="selectCasinoGame('cards')" style="left: 26%; top: 76%;">
                         <span class="room-icon">🃏</span>
                         <span class="room-name">HIGH CARD</span>
                         <small>Beat the dealer.</small>
                     </button>
-                    <button class="map-room roulette-room" data-casino-room="roulette" onclick="selectCasinoGame('roulette')" style="left: 50%; top: 50%;">
+                    <button class="map-room roulette-room" data-casino-room="roulette" data-floor="1" onclick="selectCasinoGame('roulette')" style="left: 50%; top: 50%;">
                         <span class="room-icon">🎡</span>
                         <span class="room-name">ROULETTE</span>
                         <small>Red, black, odd, even.</small>
                     </button>
-                    <button class="map-room fruit-room" data-casino-room="fruitking" onclick="selectCasinoGame('fruitking')" style="left: 50%; top: 18%;">
+                    <button class="map-room fruit-room" data-casino-room="fruitking" data-floor="2" onclick="selectCasinoGame('fruitking')" style="left: 50%; top: 18%;">
                         <span class="room-icon">🍒</span>
                         <span class="room-name">FRUIT KING</span>
                         <small>Running-light fruit wheel.</small>
                     </button>
-                    <button class="map-room snake-room" data-casino-room="snake" onclick="selectCasinoGame('snake')" style="left: 16%; top: 50%;">
+                    <button class="map-room snake-room" data-casino-room="snake" data-floor="2" onclick="selectCasinoGame('snake')" style="left: 24%; top: 45%;">
                         <span class="room-icon">🐍</span>
                         <span class="room-name">SNAKE</span>
                         <small>Arcade survival.</small>
                     </button>
-                    <button class="map-room mines-room" data-casino-room="minesweeper" onclick="selectCasinoGame('minesweeper')" style="left: 84%; top: 50%;">
+                    <button class="map-room mines-room" data-casino-room="minesweeper" data-floor="2" onclick="selectCasinoGame('minesweeper')" style="left: 76%; top: 45%;">
                         <span class="room-icon">💣</span>
                         <span class="room-name">MINES</span>
                         <small>Clear tiles, avoid bombs.</small>
                     </button>
-                    <button class="map-room vip-room" data-casino-room="vip" onclick="selectCasinoGame('vip')" style="left: 74%; top: 76%;">
+                    <button class="map-room horse-room" data-casino-room="horseracing" data-floor="2" onclick="selectCasinoGame('horseracing')" style="left: 76%; top: 76%;">
+                        <span class="room-icon">🏇</span>
+                        <span class="room-name">HORSE RACE</span>
+                        <small>Pick horse 1-4. Pays 4x.</small>
+                    </button>
+                    <button class="map-room stack-room" data-casino-room="stackblocks" data-floor="2" onclick="selectCasinoGame('stackblocks')" style="left: 24%; top: 76%;">
+                        <span class="room-icon">🧱</span>
+                        <span class="room-name">STACK BLOCKS</span>
+                        <small>Stack higher, win higher.</small>
+                    </button>
+                    <button class="map-room crash-room" data-casino-room="crash" data-floor="2" onclick="selectCasinoGame('crash')" style="left: 50%; top: 63%;">
+                        <span class="room-icon">🚀</span>
+                        <span class="room-name">CRASH</span>
+                        <small>Cash out before crash.</small>
+                    </button>
+                    <button class="map-room color-room" data-casino-room="color" data-floor="3" onclick="selectCasinoGame('color')" style="left: 50%; top: 45%;">
+                        <span class="room-icon">🎨</span>
+                        <span class="room-name">COLOR</span>
+                        <small>3 color dice. Triple unlocks boost.</small>
+                    </button>
+                    <button class="map-room vip-room" data-casino-room="vip" data-floor="2" onclick="selectCasinoGame('vip')" style="left: 50%; top: 92%;">
                         <span class="room-icon">🚪</span>
                         <span class="room-name">VIP DOOR</span>
                         <small>Locked for now...</small>
@@ -2309,6 +2874,138 @@
             requestAnimationFrame(update);
         }
 
+
+
+        // --- Lucky Lease Item Info (double-click inventory item) ---
+        const ITEM_EFFECTS = {
+            '🐀': 'Negative symbol: subtracts from spin payout when it appears.',
+            '🪳': 'Negative symbol: stronger payout penalty than Rat.',
+            '🍌': 'Doubles if adjacent to Fire 🔥.',
+            '🍄': 'Gains +15 value for each other Mushroom in the same spin.',
+            '🍔': 'Burger Combo: with Fries 🍟 grants +100 bonus.',
+            '🍟': 'Burger Combo: with Burger 🍔 grants +100 bonus.',
+            '👻': 'Doubles adjacent Diamonds 💎.',
+            '🔥': 'Doubles adjacent Banana 🍌 or Pineapple 🍍.',
+            '🗝️': 'Unlock combo: with Lock 🔒 grants +500 bonus.',
+            '🍍': 'Doubles if adjacent to Fire 🔥.',
+            '🪐': 'Triples if adjacent to Super Star ⭐.',
+            '🧪': 'Permanently adds +2 base value to adjacent symbol types when it appears.',
+            '🕰️': 'Gains +5 bonus value for every day survived.',
+            '🌊': 'Gains +10 base value for every day survived.',
+            '🔒': 'Unlock combo: with Key 🗝️ grants +500 bonus.',
+            '💎': 'Doubles if adjacent to Ghost 👻.',
+            '⭐': 'Triples adjacent Planets 🪐.',
+            '🧙': 'Adds bonus value for every Rare symbol in the spin.',
+            '🏔️': 'If reels 1 and 3 are both Mountain, applies x5 total multiplier.',
+            '🐖': 'Adds 1% of current balance to payout.',
+            '🛸': 'Abducts an adjacent Common symbol from inventory for +150 credits.',
+            '☀️': 'Doubles value on odd-numbered days.',
+            '🌑': 'Doubles value on even-numbered days.',
+            '🧸': 'Adds +2 value for every symbol currently in inventory.',
+            '🏹': 'Every 10 spins, removes one Common symbol and grants +300 credits.',
+            '⚒️': 'Adds +100 value if adjacent to Mountain 🏔️.',
+            '🥚': 'Evolves into Eagle 🦅 after 5 spins.',
+            '🐛': 'Evolves into Butterfly 🦋 after 5 spins.',
+            '🌱': 'Evolves into Ancient Tree 🌳 after 5 spins.'
+        };
+
+        function getItemEffect(sym) {
+            const data = ALL_SYMBOLS[sym];
+            return ITEM_EFFECTS[sym] || `Base symbol. Adds ${data.value} payout value when it appears. Affected by global perks, pair bonuses, jackpots, critical hits, and daily modifiers.`;
+        }
+
+        function getItemCode(sym) {
+            const data = ALL_SYMBOLS[sym];
+            return `symbol: ${JSON.stringify(sym)}\nname: ${data.name}\nrarity: ${data.rarity}\nbaseValue: ${data.value}\ndescription: ${data.desc}\neffect: ${getItemEffect(sym)}`;
+        }
+
+        let lastTouchItem = { sym: null, time: 0 };
+        function handleInventoryTouch(sym) {
+            return function() {
+                const now = Date.now();
+                if (lastTouchItem.sym === sym && now - lastTouchItem.time < 450) {
+                    showItemInfo(sym);
+                    lastTouchItem = { sym: null, time: 0 };
+                } else {
+                    lastTouchItem = { sym, time: now };
+                }
+            };
+        }
+
+        function showItemInfo(sym) {
+            const data = ALL_SYMBOLS[sym];
+            if (!data) return;
+            document.getElementById('itemInfoIcon').textContent = sym;
+            document.getElementById('itemInfoName').textContent = data.name;
+            const rarity = document.getElementById('itemInfoRarity');
+            rarity.textContent = data.rarity;
+            rarity.className = `item-info-rarity rarity-${data.rarity}`;
+            document.getElementById('itemInfoDesc').textContent = data.desc;
+            document.getElementById('itemInfoEffect').textContent = getItemEffect(sym);
+            document.getElementById('itemInfoCode').textContent = getItemCode(sym);
+            document.getElementById('itemInfoOverlay').style.display = 'flex';
+            playSound('click');
+        }
+
+        function closeItemInfo(event) {
+            if (event && event.target && event.target.id !== 'itemInfoOverlay') return;
+            const overlay = document.getElementById('itemInfoOverlay');
+            if (overlay) overlay.style.display = 'none';
+        }
+
+
+
+        // --- Lucky Lease Perk Info & Epic+ Acquisition Animation ---
+        let lastTouchPerk = { key: null, time: 0 };
+        function handlePerkTouch(key) {
+            return function() {
+                const now = Date.now();
+                if (lastTouchPerk.key === key && now - lastTouchPerk.time < 450) {
+                    showPerkInfo(key);
+                    lastTouchPerk = { key: null, time: 0 };
+                } else {
+                    lastTouchPerk = { key, time: now };
+                }
+            };
+        }
+
+        function showPerkInfo(key) {
+            const perk = PERKS[key];
+            if (!perk) return;
+            document.getElementById('itemInfoIcon').textContent = perk.icon;
+            document.getElementById('itemInfoName').textContent = perk.name;
+            const rarity = document.getElementById('itemInfoRarity');
+            rarity.textContent = perk.cursed ? 'Cursed Contract' : 'Perk / Upgrade';
+            rarity.className = `item-info-rarity ${perk.cursed ? 'text-red-500' : 'text-yellow-400'}`;
+            document.getElementById('itemInfoDesc').textContent = perk.desc;
+            document.getElementById('itemInfoEffect').textContent = getPerkEffect(key);
+            document.getElementById('itemInfoCode').textContent = `perkKey: ${key}\nname: ${perk.name}\nlevel: ${state.perks[key] || 0}\nicon: ${perk.icon}\ndescription: ${perk.desc}\neffect: ${getPerkEffect(key)}`;
+            document.getElementById('itemInfoOverlay').style.display = 'flex';
+            playSound('click');
+        }
+
+        function getPerkEffect(key) {
+            const lv = state.perks[key] || 0;
+            const map = {
+                LIFE: `Blocks eviction ${lv} time(s).`, MULT: `Current total earnings bonus: +${lv * 20}%.`, VALUE: `Current symbol value bonus: +${lv * 2}.`, COST: `Current spin discount: -${lv * 2}.`, LUCK: `Improves rare draft odds by level ${lv}.`, JACKPOT: `Jackpot multiplier bonus: +${lv}x.`, EXTRA: `Extra spins per day: +${lv}.`, REBATE: `Rent rebate: ${lv * 15}%.`, INTEREST: `Daily interest: ${lv * 5}% of balance.`, CRIT: `Critical chance: ${lv * 5}% for 5x.`, SYNERGY: `Pair bonus: +${lv * 50}.`, TAX_BREAK: `Rent growth reduced by ${lv * 15}%.`, MASTER: `Extra draft picks/options from level ${lv}.`, INSURANCE: `Rent refund chance: ${lv * 10}%.`, BOUNTY: `Free spin interval improved by level ${lv}.`, CLEANSE: `Removes ${lv} Common symbol(s) per rent day.`, SALVAGE: `Perk draft rare reward chance: ${lv * 25}%.`, DIVIDEND: `Dividend bonus: ${lv * 10}% of rent target when wealthy.`, RISK: `Double-or-Nothing win chance bonus: +${lv * 10}%.`, BLOOD_PACT: `+50% total win value, but drains 10% balance every spin.`
+            };
+            return map[key] || PERKS[key].desc;
+        }
+
+        function triggerEpicAcquire(sym) {
+            const data = ALL_SYMBOLS[sym];
+            if (!data || !['Epic', 'Legendary'].includes(data.rarity)) return;
+            const overlay = document.getElementById('itemAcquireOverlay');
+            document.getElementById('acquireSymbol').textContent = sym;
+            document.getElementById('acquireTitle').textContent = data.rarity === 'Legendary' ? 'LEGENDARY FIND!' : 'EPIC FIND!';
+            document.getElementById('acquireName').textContent = data.name;
+            overlay.style.display = 'flex';
+            triggerShake(true);
+            triggerCoins(data.rarity === 'Legendary' ? 80 : 45, 0, data.rarity === 'Legendary');
+            playSound(data.rarity === 'Legendary' ? 'jackpot' : 'win');
+            setTimeout(() => { overlay.style.display = 'none'; }, 1600);
+        }
+
         let lastPerkLevels = {};
 
         function updateUI() {
@@ -2336,6 +3033,8 @@
                 span.className = `inv-item bg-gray-900 p-2 rounded text-xl border-2 rarity-${data.rarity}`;
                 span.textContent = sym;
                 span.title = `${data.name} (${data.rarity}): ${data.desc}`;
+                span.ondblclick = () => showItemInfo(sym);
+                span.addEventListener('touchend', handleInventoryTouch(sym));
                 invEl.appendChild(span);
             });
 
@@ -2357,6 +3056,8 @@
                         
                         div.className = `flex justify-between items-center bg-gray-900 p-2 rounded border border-gray-800 text-[10px] ${perk.color} ${animClass} transition-all`;
                         div.innerHTML = `<span>${perk.icon} ${perk.name}</span> <span class="font-bold">Lv.${currentLevel}</span>`;
+                        div.ondblclick = () => showPerkInfo(key);
+                        div.addEventListener('touchend', handlePerkTouch(key));
                         perksList.appendChild(div);
                         
                         lastPerkLevels[key] = currentLevel;
@@ -2410,6 +3111,7 @@
         let casinoBet = 25;
         let casinoGame = null;
         let casinoDiscovered = false;
+        let casinoFloor = 1;
 
         const CASINO_GAMES = {
             coin: {
@@ -2458,6 +3160,33 @@
                 title: 'MINESWEEPER',
                 desc: 'Pay your chip, reveal safe tiles, then cash out before hitting a bomb.',
                 actions: [ { label: 'NEW FIELD', choice: 'mine-new' }, { label: 'TAKE SCORE', choice: 'mine-cash' } ]
+            },
+            horseracing: {
+                title: 'HORSE RACE',
+                desc: 'Bet on horse 1-4. The winning horse pays 4x your chip.',
+                actions: [
+                    { label: 'HORSE 1', choice: 'horse-1' }, { label: 'HORSE 2', choice: 'horse-2' },
+                    { label: 'HORSE 3', choice: 'horse-3' }, { label: 'HORSE 4', choice: 'horse-4' }
+                ]
+            },
+            stackblocks: {
+                title: 'STACK BLOCKS',
+                desc: 'Drop moving blocks onto the stack. Each successful layer increases your prize.',
+                actions: [ { label: 'START STACK', choice: 'stack-start' }, { label: 'DROP BLOCK', choice: 'stack-drop' }, { label: 'TAKE PRIZE', choice: 'stack-cash' } ]
+            },
+            crash: {
+                title: 'CRASH',
+                desc: 'Multiplier rises from 1.00x. Cash out before the rocket crashes or lose your wager.',
+                actions: [ { label: 'START CRASH', choice: 'crash-start' }, { label: 'CASH OUT', choice: 'crash-cash' } ]
+            },
+            color: {
+                title: 'COLOR',
+                desc: 'Bet on a color. Match 1/2/3 dice for 1x/2x/3x. Triple match unlocks a 10x-1000x boost wheel.',
+                actions: [
+                    { label: 'RED', choice: 'color-Red' }, { label: 'BLUE', choice: 'color-Blue' }, { label: 'GREEN', choice: 'color-Green' },
+                    { label: 'YELLOW', choice: 'color-Yellow' }, { label: 'WHITE', choice: 'color-White' }, { label: 'PINK', choice: 'color-Pink' },
+                    { label: 'BOOST WHEEL', choice: 'color-boost' }
+                ]
             }
         };
 
@@ -2468,9 +3197,13 @@
             cards: { left: 26, top: 76 },
             roulette: { left: 50, top: 50 },
             fruitking: { left: 50, top: 18 },
-            snake: { left: 16, top: 50 },
-            minesweeper: { left: 84, top: 50 },
-            vip: { left: 74, top: 76 }
+            snake: { left: 24, top: 45 },
+            minesweeper: { left: 76, top: 45 },
+            stackblocks: { left: 24, top: 76 },
+            crash: { left: 50, top: 63 },
+            color: { left: 50, top: 45 },
+            horseracing: { left: 76, top: 76 },
+            vip: { left: 50, top: 92 }
         };
 
         function openCasinoMap() {
@@ -2480,7 +3213,8 @@
             overlay.style.display = 'flex';
             updateCasinoBalance();
             clearCasinoGame();
-            moveCasinoPlayer('slots');
+            setCasinoFloor(casinoFloor || 1);
+            moveCasinoPlayer(casinoFloor === 1 ? 'slots' : (casinoFloor === 2 ? 'fruitking' : 'color'));
             if (!casinoDiscovered) {
                 casinoDiscovered = true;
                 addLog('Secret Casino unlocked from the title!', 'gain');
@@ -2507,6 +3241,26 @@
             if (tableEl) tableEl.textContent = amount;
             const mobileWallet = document.getElementById('casinoMobileWallet');
             if (mobileWallet) mobileWallet.textContent = amount;
+        }
+
+
+
+
+        function setCasinoFloor(floor) {
+            casinoFloor = floor;
+            document.querySelectorAll('[data-floor]').forEach(room => {
+                room.classList.toggle('floor-hidden', Number(room.dataset.floor) !== floor);
+            });
+            const label = document.getElementById('casinoFloorLabel');
+            if (label) label.textContent = `FLOOR ${floor}`;
+            const f1 = document.getElementById('floor1Btn');
+            const f2 = document.getElementById('floor2Btn');
+            const f3 = document.getElementById('floor3Btn');
+            if (f1) f1.classList.toggle('active', floor === 1);
+            if (f2) f2.classList.toggle('active', floor === 2);
+            if (f3) f3.classList.toggle('active', floor === 3);
+            moveCasinoPlayer(floor === 1 ? 'slots' : (floor === 2 ? 'fruitking' : 'color'));
+            playSound('click');
         }
 
         function moveCasinoPlayer(room) {
@@ -2556,12 +3310,13 @@
             const map = document.getElementById('casinoMap');
             if (tableScreen) tableScreen.classList.add('hidden');
             if (map) map.classList.remove('hidden');
+            setCasinoFloor(casinoFloor || 1);
             document.getElementById('casinoActions').innerHTML = '';
             document.getElementById('casinoGameTitle').textContent = 'SELECT A ROOM';
             document.getElementById('casinoGameDesc').textContent = 'Choose another room on the casino map.';
             document.getElementById('casinoResult').className = 'casino-result';
             document.getElementById('casinoResult').textContent = '';
-            moveCasinoPlayer('slots');
+            moveCasinoPlayer(casinoFloor === 1 ? 'slots' : (casinoFloor === 2 ? 'fruitking' : 'color'));
             playSound('click');
         }
 
@@ -2572,10 +3327,10 @@
             const tableScreen = document.getElementById('casinoTableScreen');
             if (map) map.classList.add('hidden');
             if (tableScreen) {
-                tableScreen.classList.remove('hidden', 'coin-theme', 'dice-theme', 'cards-theme');
+                tableScreen.classList.remove('hidden', 'coin-theme', 'dice-theme', 'cards-theme', 'roulette-theme', 'fruitking-theme', 'snake-theme', 'minesweeper-theme', 'horseracing-theme', 'stackblocks-theme', 'crash-theme', 'color-theme', 'vip-theme');
                 tableScreen.classList.add(`${game}-theme`);
             }
-            const icons = { coin: '🪙', dice: '🎲', cards: '🃏', roulette: '🎡', fruitking: '🍒', snake: '🐍', minesweeper: '💣' };
+            const icons = { coin: '🪙', dice: '🎲', cards: '🃏', roulette: '🎡', fruitking: '🍒', snake: '🐍', minesweeper: '💣', horseracing: '🏇', stackblocks: '🧱', crash: '🚀', color: '🎨', vip: '🔑' };
             document.getElementById('casinoTableTitle').textContent = config.title;
             document.getElementById('casinoTableIcon').textContent = icons[game] || '🎲';
             const customGame = document.getElementById('casinoCustomGame');
@@ -2693,6 +3448,10 @@
             if (game === 'fruitking') renderFruitKing();
             if (game === 'snake') renderSnake(true);
             if (game === 'minesweeper') renderMines(true);
+            if (game === 'horseracing') renderHorseRace();
+            if (game === 'stackblocks') renderStackBlocks(true);
+            if (game === 'crash') renderCrashGame(true);
+            if (game === 'color') renderColorGame(true);
         }
 
         function showCustom(html) {
@@ -2813,6 +3572,278 @@
         }
         function endSnake(){ clearInterval(snakeTimer); snakeTimer=null; const payout=snakeState.score*casinoBet; state.balance+=payout; updateCasinoBalance(); updateUI(); setCasinoResult(`Snake over. Score ${snakeState.score}. Paid ${payout}.`, payout?'win':'loss'); }
 
+
+
+
+
+
+
+
+
+        const colorPalette = {
+            Red: '#ef4444', Blue: '#3b82f6', Green: '#22c55e', Yellow: '#facc15', White: '#f8fafc', Pink: '#ec4899'
+        };
+        let colorState = { dice:['Red','Blue','Green'], boostWin:0, boosting:false };
+
+        function renderColorGame(fresh = false, rolling = false) {
+            if (fresh) colorState = { dice:['Red','Blue','Green'], boostWin:0, boosting:false };
+            const dice = colorState.dice.map(c => `<div class="color-die ${rolling ? 'roll' : ''}" style="background:${colorPalette[c]}; color:${c === 'White' || c === 'Yellow' ? '#111' : '#fff'}">${c}</div>`).join('');
+            const wheel = colorState.boostWin > 0 ? `<div class="boost-wheel ${colorState.boosting ? 'spin' : ''}">${colorState.boosting ? 'BOOST' : colorState.boostWin + 'x'}</div>` : '';
+            showCustom(`<div class="color-wrap"><div class="color-dice-row">${dice}</div>${wheel}<div class="crash-status">Pick a color. Triple match unlocks BOOST WHEEL.</div></div>`);
+        }
+
+        function playColorGame(choice) {
+            if (choice === 'boost') { spinColorBoost(); return; }
+            if (state.balance < casinoBet) { setCasinoResult('Not enough credits for Color.', 'loss'); return; }
+            state.balance -= casinoBet;
+            colorState.dice = ['Red','Blue','Green'];
+            colorState.boostWin = 0;
+            updateCasinoBalance(); updateUI(); renderColorGame(false, true); playSound('spin');
+            setTimeout(() => {
+                const colors = Object.keys(colorPalette);
+                colorState.dice = [0,1,2].map(() => colors[Math.floor(Math.random() * colors.length)]);
+                const matches = colorState.dice.filter(c => c === choice).length;
+                let payout = matches > 0 ? casinoBet * (matches + 1) : 0; // includes stake + profit style payout
+                if (matches === 3) {
+                    colorState.boostWin = payout;
+                    state.balance += payout;
+                    setCasinoResult(`TRIPLE ${choice}! Base paid +${payout}. BOOST WHEEL unlocked!`, 'win');
+                    playSound('jackpot');
+                } else if (matches > 0) {
+                    state.balance += payout;
+                    setCasinoResult(`${matches} ${choice} match${matches>1?'es':''}! Paid +${payout}.`, 'win');
+                    playSound('win');
+                    triggerCoins(Math.min(35, Math.floor(payout / 5) + 8), payout);
+                } else {
+                    setCasinoResult(`No ${choice}. Color bet lost.`, 'loss');
+                    playSound('stop');
+                }
+                updateCasinoBalance(); updateUI(); renderColorGame();
+            }, 800);
+        }
+
+        function spinColorBoost() {
+            if (!colorState.boostWin || colorState.boosting) { setCasinoResult('Hit a triple match first to unlock the Boost Wheel.', 'loss'); return; }
+            colorState.boosting = true;
+            renderColorGame(); playSound('jackpot');
+            setTimeout(() => {
+                const boosts = [10, 15, 25, 50, 75, 100, 250, 500, 1000];
+                const boost = boosts[Math.floor(Math.random() * boosts.length)];
+                const bonus = colorState.boostWin * boost;
+                state.balance += bonus;
+                colorState.boosting = false;
+                const base = colorState.boostWin;
+                colorState.boostWin = boost;
+                renderColorGame();
+                updateCasinoBalance(); updateUI();
+                setCasinoResult(`BOOST WHEEL landed ${boost}x! Bonus paid +${bonus}.`, 'win');
+                triggerBigWinCelebration(bonus);
+            }, 1800);
+        }
+
+        let crashState = null;
+        let crashTimer = null;
+
+        function renderCrashGame(fresh = false) {
+            if (fresh || !crashState) crashState = { active:false, mult:1, crashAt:0, cashed:false, crashed:false, points:[{x:8,y:82}] };
+            if (!crashState.points) crashState.points = [{x:8,y:82}];
+            const m = crashState.mult || 1;
+            const crashedCls = crashState.crashed ? 'crashed' : '';
+            const pts = crashState.points;
+            const linePts = pts.map(p => `${p.x},${p.y}`).join(' ');
+            const last = pts[pts.length - 1] || {x:8,y:82};
+            const fillPts = `8,92 ${linePts} ${last.x},92`;
+            const viewX = Math.max(0, Math.min(45, last.x - 55));
+            const viewY = Math.max(0, Math.min(40, last.y - 45));
+            showCustom(`<div class="crash-wrap"><div class="crash-board ${crashedCls}"><div class="crash-mult">${m.toFixed(2)}x</div><svg class="crash-svg" viewBox="${viewX} ${viewY} 100 100" preserveAspectRatio="none"><polygon class="crash-graph-fill" points="${fillPts}"></polygon><polyline class="crash-graph-line" points="${linePts}"></polyline><circle class="crash-dot" cx="${last.x}" cy="${last.y}" r="1.8"></circle></svg></div><div class="crash-status">${crashState.active ? 'RISING... CASH OUT!' : crashState.crashed ? 'CRASHED' : 'READY'}</div></div>`);
+        }
+
+        function startCrashGame() {
+            if (crashTimer) clearInterval(crashTimer);
+            if (state.balance < casinoBet) { setCasinoResult('Not enough credits to start Crash.', 'loss'); return; }
+            state.balance -= casinoBet;
+            crashState = { active:true, mult:1, crashAt: 1.05 + Math.pow(Math.random(), 2) * 8, cashed:false, crashed:false, points:[{x:8,y:82}] };
+            updateCasinoBalance(); updateUI(); renderCrashGame(); playSound('click');
+            setCasinoResult('Crash launched. Cash out before it crashes!', 'push');
+            crashTimer = setInterval(() => {
+                if (!crashState || !crashState.active) return;
+                crashState.mult += 0.03 + (crashState.mult * 0.012);
+                const last = crashState.points[crashState.points.length - 1];
+                const nextX = Math.min(94, last.x + 3.2);
+                const trendY = 82 - Math.min(68, (crashState.mult - 1) * 16);
+                const zig = (Math.random() - 0.42) * 9;
+                const nextY = Math.max(12, Math.min(88, trendY + zig));
+                if (nextX > last.x) crashState.points.push({ x: nextX, y: nextY });
+                if (crashState.points.length > 28) crashState.points.shift();
+                if (crashState.mult >= crashState.crashAt) {
+                    clearInterval(crashTimer); crashTimer = null;
+                    crashState.active = false; crashState.crashed = true;
+                    renderCrashGame();
+                    setCasinoResult(`CRASHED at ${crashState.mult.toFixed(2)}x! Wager lost.`, 'loss');
+                    playSound('stop');
+                    addLog(`CRASH: Crashed at ${crashState.mult.toFixed(2)}x.`, 'loss');
+                } else {
+                    renderCrashGame();
+                    playSound('spin');
+                }
+            }, 120);
+        }
+
+        function cashCrashGame() {
+            if (!crashState || !crashState.active) { setCasinoResult('Start a Crash round first.', 'loss'); return; }
+            clearInterval(crashTimer); crashTimer = null;
+            crashState.active = false; crashState.cashed = true;
+            const payout = Math.floor(casinoBet * crashState.mult);
+            state.balance += payout;
+            renderCrashGame(); updateCasinoBalance(); updateUI();
+            setCasinoResult(`Cashed out at ${crashState.mult.toFixed(2)}x for +${payout}!`, 'win');
+            playSound('win');
+            triggerCoins(Math.min(45, Math.floor(payout / 8) + 8), payout);
+            addLog(`CRASH: Cashed at ${crashState.mult.toFixed(2)}x for ${payout}.`, 'gain');
+        }
+
+        let stackState = null;
+        let stackTimer = null;
+
+        function renderStackBlocks(fresh = false) {
+            if (fresh || !stackState) {
+                stackState = { active:false, level:0, prize:0, blocks:[], moving:null, dir:1, choosing:false, choiceShown:false };
+            }
+            const focusY = stackState.moving ? stackState.moving.y : (stackState.blocks.length ? stackState.blocks[stackState.blocks.length - 1].y : 0);
+            const cameraOffset = Math.max(0, focusY - 150);
+            const blockHtml = stackState.blocks.map(b => `<div class="stack-block" style="left:${b.x}%; bottom:${b.y}px; width:${b.w}%"></div>`).join('') +
+                (stackState.moving ? `<div class="stack-block moving" style="left:${stackState.moving.x}%; bottom:${stackState.moving.y}px; width:${stackState.moving.w}%"></div>` : '');
+            const choice = stackState.choosing ? `<div class="stack-choice-overlay"><div class="stack-choice-title">STACKED!<br>KEEP GOING?</div><div class="stack-choice-buttons"><button onclick="continueStackBlocks()">A: STACK</button><button onclick="cashStackBlocks()">B: CASH</button></div></div>` : '';
+            showCustom(`<div class="stack-wrap"><div class="stack-readout">LEVEL ${stackState.level} / PRIZE ${stackState.prize}</div><div class="stack-board"><div class="stack-camera" style="transform: translateY(${cameraOffset}px)">${blockHtml}</div>${choice}</div></div>`);
+        }
+
+        function startStackBlocks() {
+            if (stackTimer) clearInterval(stackTimer);
+            if (state.balance < casinoBet) { setCasinoResult('Not enough credits to start Stack Blocks.', 'loss'); return; }
+            state.balance -= casinoBet;
+            stackState = { active:true, level:0, prize:casinoBet, blocks:[{x:25,w:50,y:0}], moving:{x:0,w:50,y:24}, dir:1, choosing:false, choiceShown:false };
+            updateCasinoBalance(); updateUI(); renderStackBlocks(); playSound('click');
+            stackTimer = setInterval(() => {
+                if (!stackState || !stackState.active || !stackState.moving) return;
+                stackState.moving.x += stackState.dir * (4 + Math.min(stackState.level, 8) * 0.4);
+                if (stackState.moving.x <= 0) { stackState.moving.x = 0; stackState.dir = 1; }
+                if (stackState.moving.x + stackState.moving.w >= 100) { stackState.moving.x = 100 - stackState.moving.w; stackState.dir = -1; }
+                renderStackBlocks();
+            }, 80);
+            setCasinoResult('Stack started. Drop the moving block onto the stack.', 'push');
+        }
+
+        function dropStackBlock() {
+            if (!stackState || !stackState.active || !stackState.moving) { setCasinoResult('Start Stack Blocks first.', 'loss'); return; }
+            const prev = stackState.blocks[stackState.blocks.length - 1];
+            const cur = stackState.moving;
+            const left = Math.max(prev.x, cur.x);
+            const right = Math.min(prev.x + prev.w, cur.x + cur.w);
+            const overlap = right - left;
+            if (overlap <= 0) {
+                clearInterval(stackTimer); stackTimer = null;
+                stackState.active = false; stackState.moving = null;
+                renderStackBlocks();
+                setCasinoResult('Stack missed! Prize lost.', 'loss');
+                playSound('stop');
+                return;
+            }
+            stackState.level++;
+            stackState.prize += casinoBet * stackState.level;
+            stackState.blocks.push({ x:left, w:Math.max(8, overlap), y:stackState.level * 24 });
+            playSound('win');
+            if (stackState.level >= 10 && !stackState.choiceShown) {
+                stackState.moving = null;
+                stackState.choosing = true;
+                stackState.choiceShown = true;
+                renderStackBlocks();
+                setCasinoResult(`10/10 stacks reached! Choose A to keep stacking or B to cash ${stackState.prize}.`, 'win');
+                return;
+            }
+            stackState.moving = { x:0, w:Math.max(8, overlap), y:(stackState.level + 1) * 24 };
+            stackState.dir = 1;
+            renderStackBlocks();
+            setCasinoResult(`Good stack! Level ${stackState.level}. Prize is ${stackState.prize}.`, 'win');
+        }
+
+        function continueStackBlocks() {
+            if (!stackState || !stackState.active || !stackState.choosing) return;
+            const prev = stackState.blocks[stackState.blocks.length - 1];
+            stackState.choosing = false;
+            stackState.moving = { x:0, w:Math.max(8, prev.w), y:(stackState.level + 1) * 24 };
+            stackState.dir = 1;
+            renderStackBlocks();
+            playSound('click');
+        }
+
+        function cashStackBlocks() {
+            if (!stackState || !stackState.active) { setCasinoResult('No active Stack Blocks prize.', 'loss'); return; }
+            clearInterval(stackTimer); stackTimer = null;
+            const payout = stackState.prize;
+            state.balance += payout;
+            stackState.active = false;
+            stackState.choosing = false;
+            stackState.moving = null;
+            renderStackBlocks();
+            updateCasinoBalance(); updateUI();
+            setCasinoResult(`Prize taken! Stack Blocks paid +${payout}.`, 'win');
+            playSound('win');
+            triggerCoins(Math.min(40, Math.floor(payout / 10) + 8), payout);
+        }
+
+        let horseRaceTimer = null;
+        let horsePositions = [0, 0, 0, 0];
+
+        function renderHorseRace(racing = false, picked = null) {
+            const lanes = horsePositions.map((pos, i) => {
+                const n = i + 1;
+                return `<div class="horse-lane">
+                    <div id="horseRunner${n}" class="horse-runner ${racing ? 'racing' : ''}" style="left:${Math.min(pos, 88)}%">
+                        <span class="horse-num">${n}</span><span class="horse-sprite">🏇</span>${picked === n ? '<span class="horse-num horse-bet-tag">BET</span>' : ''}
+                    </div>
+                </div>`;
+            }).join('');
+            showCustom(`<div><div class="horse-finish-banner">FINISH ▶</div><div class="horse-track">${lanes}</div></div>`);
+        }
+
+        function startHorseRace(pick) {
+            if (horseRaceTimer) clearInterval(horseRaceTimer);
+            if (state.balance < casinoBet) {
+                setCasinoResult('Not enough credits to bet on a horse.', 'loss');
+                playSound('stop');
+                return;
+            }
+            state.balance -= casinoBet;
+            updateCasinoBalance();
+            updateUI();
+            horsePositions = [0, 0, 0, 0];
+            renderHorseRace(true, pick);
+            setCasinoResult(`Horse ${pick} is running...`, 'push');
+            playSound('spin');
+
+            horseRaceTimer = setInterval(() => {
+                horsePositions = horsePositions.map(p => p + 2 + Math.random() * 8);
+                renderHorseRace(true, pick);
+                const winner = horsePositions.findIndex(p => p >= 88);
+                if (winner !== -1) {
+                    clearInterval(horseRaceTimer);
+                    horseRaceTimer = null;
+                    const winHorse = winner + 1;
+                    horsePositions[winner] = 88;
+                    renderHorseRace(false, pick);
+                    const won = winHorse === pick;
+                    const payout = won ? casinoBet * 4 : 0;
+                    state.balance += payout;
+                    const msg = `Horse ${winHorse} wins! ${won ? `Your Horse ${pick} paid +${payout - casinoBet}!` : `Your Horse ${pick} lost -${casinoBet}.`}`;
+                    setCasinoResult(msg, won ? 'win' : 'loss');
+                    updateCasinoBalance();
+                    updateUI();
+                    if (won) { playSound('win'); triggerCoins(Math.min(40, Math.floor(casinoBet / 2) + 10), payout - casinoBet); addLog(`HORSE RACE: ${msg}`, 'gain'); }
+                    else { playSound('stop'); addLog(`HORSE RACE: ${msg}`, 'loss'); }
+                }
+            }, 180);
+        }
+
         function renderMines(fresh=false){
             if(fresh||!minesState){ const bombs=[]; while(bombs.length<5){const n=Math.floor(Math.random()*25); if(!bombs.includes(n)) bombs.push(n);} minesState={bombs,revealed:[],active:false,safe:0}; }
             let cells=''; for(let i=0;i<25;i++){ const rev=minesState.revealed.includes(i), bomb=minesState.bombs.includes(i); cells+=`<div onclick="revealMine(${i})" class="mine-cell ${rev?'revealed':''} ${rev&&bomb?'bomb':''}">${rev?(bomb?'💣':'✓'):''}</div>`; }
@@ -2923,6 +3954,13 @@
             if (choice === 'snake-start') { startSnake(); return; }
             if (choice === 'mine-new') { newMines(); return; }
             if (choice === 'mine-cash') { cashMines(); return; }
+            if (choice.startsWith('horse-')) { startHorseRace(Number(choice.split('-')[1])); return; }
+            if (choice === 'stack-start') { startStackBlocks(); return; }
+            if (choice === 'stack-drop') { dropStackBlock(); return; }
+            if (choice === 'stack-cash') { cashStackBlocks(); return; }
+            if (choice === 'crash-start') { startCrashGame(); return; }
+            if (choice === 'crash-cash') { cashCrashGame(); return; }
+            if (choice.startsWith('color-')) { playColorGame(choice.replace('color-', '')); return; }
             if (state.balance < casinoBet) {
                 setCasinoResult('Not enough credits for that chip.', 'loss');
                 playSound('stop');
@@ -3044,6 +4082,7 @@
                     state.itemAge[idx] = (state.itemAge[idx] || 0) + 1;
                     if (state.itemAge[idx] >= 5) {
                         state.inventory[idx] = evolutionMap[item];
+                        triggerEpicAcquire(state.inventory[idx]);
                         delete state.itemAge[idx];
                         addLog(`${item} evolved!`, "gain");
                     }
@@ -3666,6 +4705,7 @@
                     `;
                     card.onclick = () => {
                         state.inventory.push(opt.key);
+                        triggerEpicAcquire(opt.key);
                         addLog(`Drafted: ${opt.data.name}`, 'gain');
                         state.draftPicksRemaining--;
                         showDraftOverlay();
@@ -3688,6 +4728,7 @@
                             const rares = Object.keys(ALL_SYMBOLS).filter(k => ALL_SYMBOLS[k].rarity === 'Rare');
                             const reward = rares[Math.floor(Math.random() * rares.length)];
                             state.inventory.push(reward);
+                            triggerEpicAcquire(reward);
                             addLog(`Salvage: Found bonus ${reward}!`, "gain");
                         }
 
@@ -3849,11 +4890,12 @@
             requestAnimationFrame(animateParticles);
         }
 
+
         // Init
         initSettings();
         updateUI();
         animateParticles();
 
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a002eda0ef90ac20',t:'MTc3OTUyNzQzNA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0036da7bd16a99f',t:'MTc3OTUzMjY3OA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
